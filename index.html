@@ -5,17 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Đảo Ngọc Phú Quốc - Thuyết Trình Tương Tác 3D</title>
 
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- MapLibre GL JS cho Bản đồ Vệ tinh 3D Thực tế -->
   <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
 
+  <!-- Google Fonts chuẩn 100% dấu tiếng Việt: Be Vietnam Pro & Quicksand -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --font-scale: 1;
+      --font-scale: 1.24;
       --bg-deep: #041322;
       --accent-cyan: #00e5ff;
       --accent-gold: #ffd166;
@@ -40,8 +44,8 @@
 
     .title-h1 {
       font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: calc(clamp(25px, 3.2vw, 64px) * var(--font-scale));
-      line-height: 1.35;
+      font-size: calc(clamp(34px, 4.3vw, 84px) * var(--font-scale));
+      line-height: 1.32;
       padding-top: 0.15em;
       font-weight: 900;
       letter-spacing: 0.01em;
@@ -49,23 +53,24 @@
 
     .title-h2 {
       font-family: 'Quicksand', sans-serif;
-      font-size: calc(clamp(17px, 2vw, 42px) * var(--font-scale));
+      font-size: calc(clamp(25px, 2.85vw, 56px) * var(--font-scale));
       line-height: 1.25;
       font-weight: 700;
     }
 
     .body-text {
-      font-size: calc(clamp(13px, 1.4vw, 28px) * var(--font-scale));
-      line-height: 1.38;
+      font-size: calc(clamp(20px, 2.15vw, 42px) * var(--font-scale));
+      line-height: 1.42;
       font-weight: 600;
     }
 
     .badge-text {
-      font-size: calc(clamp(11px, 1.05vw, 21px) * var(--font-scale));
+      font-size: calc(clamp(16px, 1.5vw, 28px) * var(--font-scale));
       font-weight: 700;
       letter-spacing: 0.02em;
     }
 
+    /* Khung chứa ảnh hiển thị trọn vẹn và hài hòa không bị viền trống thô */
     .full-photo-box {
       background: radial-gradient(circle at center, rgba(14, 48, 82, 0.92) 0%, rgba(4, 18, 34, 0.98) 100%);
       display: flex;
@@ -84,6 +89,7 @@
       transform: scale(1.02);
     }
 
+    /* Chừa khoảng trống cố định phía dưới cho thanh công cụ để không bao giờ bị che nội dung */
     .slide-container {
       width: 100vw;
       height: 100vh;
@@ -249,6 +255,7 @@
     </div>
   </footer>
 
+  <!-- Modal Google Earth 3D Toàn cảnh -->
   <div id="earth-modal" class="fixed inset-0 z-[120] bg-slate-950/95 hidden flex-col p-4 md:p-6">
     <div class="flex items-center justify-between mb-3">
       <h2 class="title-h2 text-cyan-300">🌍 KHÁM PHÁ VỆ TINH 3D THỰC TẾ – ĐẢO PHÚ QUỐC</h2>
@@ -270,12 +277,16 @@
     </div>
   </div>
 
+  <!-- Lightbox Phóng to ảnh trọn vẹn toàn màn hình khi chạm vào ảnh -->
   <div id="photo-lightbox" onclick="closePhotoLightbox()" class="fixed inset-0 z-[130] bg-slate-950/95 hidden flex-col items-center justify-center p-4 md:p-8 cursor-zoom-out">
     <img id="lightbox-img" src="" class="max-w-[94vw] max-h-[82vh] object-contain rounded-2xl border-2 border-cyan-400/60 shadow-2xl" />
     <div id="lightbox-caption" class="mt-3 px-5 py-2 rounded-full bg-slate-900/90 border border-cyan-400/40 text-cyan-200 title-h2 text-center"></div>
   </div>
 
   <script>
+    /*************************************************************************
+     * 1. HỆ THỐNG ÂM THANH TƯƠNG TÁC
+     *************************************************************************/
     const SoundFX = {
       ctx: null,
       init() {
@@ -311,6 +322,9 @@
       tick() { this.playTone(880, 'sine', 0.05, 0.08); }
     };
 
+    /*************************************************************************
+     * 2. HIỆU ỨNG PHÁO HOA CHÚC MỪNG
+     *************************************************************************/
     const Confetti = {
       particles: [],
       running: false,
@@ -359,6 +373,9 @@
       }
     };
 
+    /*************************************************************************
+     * 3. KHO ẢNH DỰ PHÒNG SỐNG 100% (UNSPLASH VERIFIED) + WIKIMEDIA COMMONS THẬT
+     *************************************************************************/
     const PHU_QUOC_IMAGES = {
       pq_satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=103.80,9.98,104.08,10.46&bboxSR=4326&size=1000,1200&imageSR=4326&format=jpg&f=image",
       pq_bai_sao: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Bai_Sao%2C_Phu_Quoc.jpg/1280px-Bai_Sao%2C_Phu_Quoc.jpg",
@@ -388,11 +405,27 @@
       }
     }
 
+    // Hình nền nghệ thuật không có chữ để tuyệt đối không bao giờ đè lên tiêu đề slide
     function createOfflineArtSVG() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#0369a1"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="920" cy="210" r="110" fill="#fde047" opacity="0.6"/><path d="M0 540 Q 300 440 600 540 T 1200 520 L 1200 800 L 0 800 Z" fill="#0d9488" opacity="0.55"/><path d="M0 610 Q 350 530 700 610 T 1200 590 L 1200 800 L 0 800 Z" fill="#06b6d4" opacity="0.65"/></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="55%" stop-color="#0369a1"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="800" fill="url(#g)"/>
+        <circle cx="920" cy="210" r="110" fill="#fde047" opacity="0.6"/>
+        <path d="M0 540 Q 300 440 600 540 T 1200 520 L 1200 800 L 0 800 Z" fill="#0d9488" opacity="0.55"/>
+        <path d="M0 610 Q 350 530 700 610 T 1200 590 L 1200 800 L 0 800 Z" fill="#06b6d4" opacity="0.65"/>
+      </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
+    /*************************************************************************
+     * 4. DỮ LIỆU TOÀN BỘ 43 SLIDES (ẢNH ĐÚNG ĐỊA DANH + XÁO ĐÁP ÁN A-B-C-D)
+     *************************************************************************/
     const TEAM_MEMBERS = [
       { name: "Lâm Huỳnh Tấn Phát", role: "Nhóm trưởng, điều phối & tổng hợp nội dung", icon: "👑", color: "from-amber-500 to-orange-600" },
       { name: "Nguyễn Thiện Nhân", role: "Đặc điểm địa lý, tự nhiên & khí hậu", icon: "🧭", color: "from-cyan-500 to-blue-600" },
@@ -403,64 +436,551 @@
     ];
 
     const GPS_STOPS = [
-      { id: 0, name: "1. Bắc Đảo: Bãi Dài & VinWonders", coords: [103.8569, 10.3358], zoom: 13.5, pitch: 62, bearing: 25, desc: "Bờ biển hoang sơ dài 15km & Siêu quần thể giải trí không ngủ Grand World.", wikiQuery: "Phu Quoc beach Bai Dai", fallback: PHU_QUOC_IMAGES.pq_bai_dai },
-      { id: 1, name: "2. Bắc Đảo: Làng chài Rạch Vẹm", coords: [103.9317, 10.3662], zoom: 14.2, pitch: 60, bearing: -20, desc: "Được mệnh danh là 'Vương quốc sao biển đỏ' với nhà bè nổi mộc mạc.", wikiQuery: "Phu Quoc fishing village", fallback: PHU_QUOC_IMAGES.pq_fishing_village },
-      { id: 2, name: "3. Trung Tâm: Dinh Cậu & Dương Đông", coords: [103.9571, 10.2173], zoom: 14.5, pitch: 65, bearing: 40, desc: "Biểu tượng tâm linh ngư dân, điểm ngắm hoàng hôn & chợ đêm sầm uất.", wikiQuery: "Dinh Cau Phu Quoc", fallback: PHU_QUOC_IMAGES.pq_dinh_cau },
-      { id: 3, name: "4. Nam Đảo: Nhà tù Phú Quốc & Bãi Sao", coords: [104.0175, 10.0569], zoom: 13.8, pitch: 60, bearing: -35, desc: "Di tích lịch sử hào hùng & Bãi Sao cát trắng mịn như kem.", wikiQuery: "Phu Quoc Prison", fallback: PHU_QUOC_IMAGES.pq_prison },
-      { id: 4, name: "5. Nam Đảo: Cáp treo Hòn Thơm & Cầu Hôn", coords: [104.0089, 10.0084], zoom: 13.6, pitch: 64, bearing: 15, desc: "Cáp treo 3 dây vượt biển dài nhất thế giới (7.899,9m) & Cầu Hôn biểu tượng.", wikiQuery: "Hon Thom cable car Phu Quoc", fallback: PHU_QUOC_IMAGES.pq_cable_car }
+      {
+        id: 0,
+        name: "1. Bắc Đảo: Bãi Dài & VinWonders",
+        coords: [103.8569, 10.3358],
+        zoom: 13.5,
+        pitch: 62,
+        bearing: 25,
+        desc: "Bờ biển hoang sơ dài 15km & Siêu quần thể giải trí không ngủ Grand World.",
+        wikiQuery: "Phu Quoc beach Bai Dai",
+        fallback: PHU_QUOC_IMAGES.pq_bai_dai
+      },
+      {
+        id: 1,
+        name: "2. Bắc Đảo: Làng chài Rạch Vẹm",
+        coords: [103.9317, 10.3662],
+        zoom: 14.2,
+        pitch: 60,
+        bearing: -20,
+        desc: "Được mệnh danh là 'Vương quốc sao biển đỏ' với nhà bè nổi mộc mạc.",
+        wikiQuery: "Phu Quoc fishing village",
+        fallback: PHU_QUOC_IMAGES.pq_fishing_village
+      },
+      {
+        id: 2,
+        name: "3. Trung Tâm: Dinh Cậu & Dương Đông",
+        coords: [103.9571, 10.2173],
+        zoom: 14.5,
+        pitch: 65,
+        bearing: 40,
+        desc: "Biểu tượng tâm linh ngư dân, điểm ngắm hoàng hôn & chợ đêm sầm uất.",
+        wikiQuery: "Dinh Cau Phu Quoc",
+        fallback: PHU_QUOC_IMAGES.pq_dinh_cau
+      },
+      {
+        id: 3,
+        name: "4. Nam Đảo: Nhà tù Phú Quốc & Bãi Sao",
+        coords: [104.0175, 10.0569],
+        zoom: 13.8,
+        pitch: 60,
+        bearing: -35,
+        desc: "Di tích lịch sử hào hùng & Bãi Sao cát trắng mịn như kem.",
+        wikiQuery: "Phu Quoc Prison",
+        fallback: PHU_QUOC_IMAGES.pq_prison
+      },
+      {
+        id: 4,
+        name: "5. Nam Đảo: Cáp treo Hòn Thơm & Cầu Hôn",
+        coords: [104.0089, 10.0084],
+        zoom: 13.6,
+        pitch: 64,
+        bearing: 15,
+        desc: "Cáp treo 3 dây vượt biển dài nhất thế giới (7.899,9m) & Cầu Hôn biểu tượng.",
+        wikiQuery: "Hon Thom cable car Phu Quoc",
+        fallback: PHU_QUOC_IMAGES.pq_cable_car
+      }
     ];
 
     const SLIDES_DATA = [
-      { type: "cover", title: "ĐẢO NGỌC PHÚ QUỐC", subtitle: "VẺ ĐẸP TIỀM ẨN & KHÁT VỌNG VƯƠN TẦM", customUploaded: true, imgUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=90" },
-      { type: "team", badge: "THÀNH VIÊN THỰC HIỆN", title: "ĐỘI NGŨ THỰC HIỆN & PHÂN CÔNG NHIỆM VỤ", wikiQuery: "Phu Quoc island", imgUrl: PHU_QUOC_IMAGES.pq_satellite },
-      { type: "split", chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN", title: "Vị Trí Chiến Lược & Quy Mô", highlight: "589,27 km² • Đảo lớn nhất Việt Nam", bullets: ["Nằm trọn trong vùng biển vịnh Thái Lan.", "Gồm 22 hòn đảo lớn nhỏ giàu tiềm năng.", "Cửa ngõ giao thương hàng hải Đông Nam Á."], imgUrl: PHU_QUOC_IMAGES.pq_satellite, caption: "Ảnh chụp vệ tinh thực tế toàn cảnh Đảo Ngọc Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN", title: "Địa Hình 99 Ngọn Núi & Rừng Nguyên Sinh", highlight: "Vườn Quốc Gia chiếm 70% diện tích", bullets: ["Dãy 99 ngọn núi chạy dài từ Bắc xuống Nam.", "Đỉnh Núi Chúa cao 603m – nóc nhà đảo ngọc.", "Khu dự trữ sinh quyển thế giới của UNESCO."], wikiQuery: "Suoi Tranh Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_forest, caption: "Rừng nguyên sinh & suối tự nhiên tại Vườn Quốc gia Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN", title: "Hệ Sinh Thái Biển Đa Dạng", highlight: "Hơn 100 loài san hô cứng & mềm", bullets: ["Tập trung dày đặc ở quần đảo An Thới.", "Thảm cỏ biển rộng lớn – nơi trú ngụ bò biển.", "Nước biển trong xanh nhìn thấu đáy 10–15m."], wikiQuery: "An Thoi Islands Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_an_thoi, caption: "Vùng biển & các đảo nhỏ thuộc quần đảo An Thới, Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN", title: "Khí Hậu Ôn Hòa – Du Lịch 4 Mùa", highlight: "Nhiệt độ trung bình 27°C quanh năm", bullets: ["Chia 2 mùa rõ rệt: Mùa khô & Mùa mưa.", "Ít chịu ảnh hưởng trực tiếp của bão lớn.", "Lợi thế vàng đón khách quốc tế suốt năm."], wikiQuery: "Sunset in Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_sunset, caption: "Hoàng hôn nắng ấm quanh năm trên bờ biển Phú Quốc" },
-      { type: "timeline", chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA", title: "Dòng Chảy Lịch Sử Hình Thành", milestones: [{ year: "Thế kỷ XVII", label: "Khai hoang mở cõi", desc: "Dấu ấn danh nhân Mạc Cửu lập nên 7 xã thôn trù phú." }, { year: "1946 – 1973", label: "Di tích Nhà tù Phú Quốc", desc: "Biểu tượng ý chí kiên trung của các chiến sĩ cách mạng." }, { year: "Năm 2021", label: "Thành phố Đảo đầu tiên", desc: "Chính thức thành lập TP. Phú Quốc trực thuộc Kiên Giang." }], wikiQuery: "Phu Quoc Prison", imgUrl: PHU_QUOC_IMAGES.pq_prison, caption: "Di tích lịch sử Quốc gia đặc biệt Nhà tù Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA", title: "Nước Mắm Truyền Thống Hơn 200 Năm", highlight: "Sản phẩm Việt đầu tiên đạt Chỉ dẫn địa lý EU", bullets: ["Ủ chượp từ cá cơm than tươi & muối biển.", "Chín tự nhiên trong thùng gỗ bời lời 12 tháng.", "Độ đạm cao, màu cánh gián thơm lừng đặc trưng."], wikiQuery: "Fish sauce Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_fish_sauce, caption: "Nhà thùng ủ chượp nước mắm truyền thống tại Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA", title: "Vương Quốc Hồ Tiêu & Ngọc Trai", highlight: "Tinh hoa từ đất đỏ & đại dương", bullets: ["Hồ tiêu Phú Quốc hạt mẩy, cay nồng tự nhiên.", "Vùng biển êm sóng lý tưởng nuôi cấy ngọc trai.", "Điểm tham quan trải nghiệm hút khách du lịch."], wikiQuery: "Pepper farm Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_pepper, caption: "Vườn hồ tiêu đặc sản tại Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA", title: "Văn Hóa Tâm Linh: Lễ Hội Dinh Cậu", highlight: "Tổ chức ngày 15 – 16 tháng 10 Âm lịch", bullets: ["Ngôi miếu cổ nằm trên ghềnh đá vươn ra biển.", "Nghi thức cầu mưa thuận gió hòa của ngư dân.", "Gắn kết cộng đồng biển đảo qua nhiều thế hệ."], wikiQuery: "Dinh Cau Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_dinh_cau, caption: "Dinh Cậu uy nghi bên cửa biển Dương Đông, Phú Quốc" },
-      { type: "map3d", chapter: "CHẶNG 3 • BẢN ĐỒ VỆ TINH 3D THỰC TẾ", title: "TOUR DU LỊCH XUYÊN ĐẢO PHÚ QUỐC 3D" },
-      { type: "split", chapter: "CHẶNG 3 • ĐIỂM ĐẾN 1 (BẮC ĐẢO)", title: "Bãi Dài & Siêu Quần Thể Grand World", highlight: "Top bãi biển hoang sơ đẹp nhất hành tinh", bullets: ["Đường bờ biển cát vàng mịn trải dài 15km.", "Tổ hợp VinWonders & Safari bán hoang dã lớn nhất.", "Thành phố không ngủ sầm uất suốt 24/7."], wikiQuery: "Phu Quoc beach", imgUrl: PHU_QUOC_IMAGES.pq_bai_dai, caption: "Bờ biển Bãi Dài cát vàng biển xanh tại Bắc Đảo Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 3 • ĐIỂM ĐẾN 2 (BẮC ĐẢO)", title: "Làng Chài Rạch Vẹm", highlight: "Vương quốc sao biển đỏ tự nhiên", bullets: ["Nước biển cạn, trong vắt như pha lê.", "Mùa sao biển đỏ rực từ tháng 11 đến tháng 4.", "Thưởng thức hải sản tươi sống trên nhà bè."], wikiQuery: "Ham Ninh fishing village Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_fishing_village, caption: "Nhà bè & cảnh sắc làng chài ven biển tại Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 3 • ĐIỂM ĐẾN 3 (TRUNG TÂM)", title: "Dinh Cậu & Chợ Đêm Dương Đông", highlight: "Trái tim ẩm thực & nhịp sống về đêm", bullets: ["Ngắm hoàng hôn tím rực đẹp nhất đảo ngọc.", "Thiên đường hải sản & đặc sản địa phương.", "Không gian giao lưu văn hóa bản địa sôi động."], wikiQuery: "Phu Quoc Night Market", imgUrl: PHU_QUOC_IMAGES.pq_night_market, caption: "Không khí sầm uất tại Chợ đêm Dương Đông, Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 3 • ĐIỂM ĐẾN 4 (NAM ĐẢO)", title: "Cáp Treo 3 Dây Vượt Biển Hòn Thơm", highlight: "Kỷ lục Guinness dài nhất thế giới (7.899,9m)", bullets: ["Nối thị trấn An Thới qua các đảo nhỏ tới Hòn Thơm.", "Thu trọn đại dương xanh ngọc từ độ cao 174m.", "Trải nghiệm công viên nước Aquatopia đẳng cấp."], wikiQuery: "Hon Thom cable car", imgUrl: PHU_QUOC_IMAGES.pq_cable_car, caption: "Tuyến cáp treo vượt biển Hòn Thơm tại Nam Đảo Phú Quốc" },
-      { type: "split", chapter: "CHẶNG 3 • ĐIỂM ĐẾN 5 (NAM ĐẢO)", title: "Thị Trấn Hoàng Hôn & Cầu Hôn", highlight: "Biểu tượng kiến trúc & nghệ thuật mới", bullets: ["Kiến trúc Địa Trung Hải rực rỡ sắc màu bên biển.", "Cầu Hôn (Kiss Bridge) độc đáo không chạm nhau.", "Sân khấu show diễn đa phương tiện tầm cỡ quốc tế."], wikiQuery: "An Thoi Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_sunset_town, caption: "Cảnh quan biển đảo khu vực An Thới – Nam Phú Quốc" },
-      { type: "chart", chapter: "CHẶNG 4 • TIỀM NĂNG PHÁT TRIỂN", title: "Tốc Độ Tăng Trưởng Khách Du Lịch Vượt Bậc", stats: [{ year: "2015", val: "1,45 triệu", pct: 24, color: "bg-sky-400" }, { year: "2019", val: "5,10 triệu", pct: 76, color: "bg-cyan-400" }, { year: "2023", val: "5,57 triệu", pct: 84, color: "bg-emerald-400" }, { year: "2024", val: "5,97 triệu", pct: 95, color: "bg-amber-400" }], note: "Khách quốc tế tăng trưởng bứt phá hơn 70% mỗi năm!", wikiQuery: "Resort in Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_resort },
-      { type: "split", chapter: "CHẶNG 4 • TIỀM NĂNG PHÁT TRIỂN", title: "Đòn Bẩy Hạ Tầng & Chính Sách Mở Cửa", highlight: "Miễn thị thực 30 ngày cho mọi du khách quốc tế", bullets: ["Sân bay Quốc tế Phú Quốc kết nối hàng chục đường bay thẳng.", "Cảng hành khách quốc tế đón siêu du thuyền 5 sao.", "Chính sách miễn visa 30 ngày duy nhất tại Việt Nam."], wikiQuery: "Phu Quoc International Airport", imgUrl: PHU_QUOC_IMAGES.pq_airport, caption: "Cảng hàng không Quốc tế Phú Quốc hiện đại" },
-      { type: "pillars", chapter: "CHẶNG 4 • TIỀM NĂNG PHÁT TRIỂN", title: "4 Trụ Cột Sản Phẩm Du Lịch Mũi Nhọn", pillars: [{ icon: "🏨", name: "Nghỉ Dưỡng Cao Cấp", desc: "Hệ thống Resort 5–6 sao đẳng cấp quốc tế.", img: PHU_QUOC_IMAGES.pq_resort, wikiQuery: "Resort Phu Quoc" }, { icon: "🤿", name: "Sinh Thái Biển Rừng", desc: "Lặn ngắm san hô, xuyên rừng nguyên sinh.", img: PHU_QUOC_IMAGES.pq_an_thoi, wikiQuery: "An Thoi Phu Quoc" }, { icon: "🏯", name: "Văn Hóa – Lịch Sử", desc: "Tham quan di tích, trải nghiệm làng nghề.", img: PHU_QUOC_IMAGES.pq_prison, wikiQuery: "Dinh Cau Phu Quoc" }, { icon: "🎡", name: "Giải Trí & Kinh Tế Đêm", desc: "Show diễn nghệ thuật, phố đi bộ, ẩm thực.", img: PHU_QUOC_IMAGES.pq_night_market, wikiQuery: "Phu Quoc Night Market" }] },
-      { type: "split", chapter: "CHẶNG 4 • THÁCH THỨC & GIẢI PHÁP", title: "Thách Thức Trong Phát Triển Nóng", highlight: "Áp lực lớn lên môi trường sinh thái đảo", bullets: ["Rác thải nhựa đại dương & xử lý nước thải đô thị.", "Suy giảm diện tích rạn san hô tự nhiên ven bờ.", "Cần nâng cao chất lượng nhân lực du lịch bản địa."], wikiQuery: "An Thoi Islands Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_an_thoi, caption: "Bảo vệ hệ sinh thái biển đảo Phú Quốc là nhiệm vụ cấp thiết" },
-      { type: "split", chapter: "CHẶNG 4 • THÁCH THỨC & GIẢI PHÁP", title: "Tương Lai: Đảo Ngọc Xanh & Bền Vững", highlight: "Hướng tới trung tâm du lịch sinh thái tầm cỡ châu Á", bullets: ["Chuyển đổi xanh: Giảm rác thải nhựa, dùng năng lượng sạch.", "Bảo tồn Vườn Quốc gia & khu bảo tồn biển.", "Phát triển du lịch gắn với bản sắc địa phương."], wikiQuery: "Bai Sao Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_bai_sao, caption: "Giữ gìn vẻ đẹp biển xanh cát trắng bền vững tại Phú Quốc" },
-      { type: "game_intro", badge: "CHẶNG 5 • ĐẤU TRƯỜNG TƯƠNG TÁC", title: "MINI GAME: CHINH PHỤC ĐẢO NGỌC", subtitle: "10 CÂU HỎI TRẮC NGHIỆM TRỰC TIẾP TRÊN MÀN HÌNH", imgUrl: PHU_QUOC_IMAGES.pq_cable_car },
-      { type: "quiz_q", qNum: 1, points: 10, question: "Đảo Phú Quốc nằm trong vùng biển nào của Việt Nam?", options: ["A. Vịnh Bắc Bộ", "B. Vịnh Hạ Long", "C. Biển Đông phía Bắc", "D. Vịnh Thái Lan"], correctIndex: 3, wikiQuery: "Phu Quoc island", imgUrl: PHU_QUOC_IMAGES.pq_satellite },
-      { type: "quiz_a", qNum: 1, answerText: "Đáp án đúng: D. Vịnh Thái Lan", explanation: "Phú Quốc nằm trọn trong vịnh Thái Lan (tỉnh Kiên Giang), có diện tích 589,27 km² – là hòn đảo lớn nhất Việt Nam.", wikiQuery: "Phu Quoc island", imgUrl: PHU_QUOC_IMAGES.pq_satellite },
-      { type: "quiz_q", qNum: 2, points: 10, question: "Địa hình tự nhiên của đảo Phú Quốc nổi tiếng với đặc điểm nào?", options: ["A. Đồng bằng châu thổ rộng lớn", "B. Sa mạc cát trắng mênh mông", "C. Dãy 99 ngọn núi & rừng nguyên sinh", "D. Cao nguyên đá vôi"], correctIndex: 2, wikiQuery: "Suoi Tranh Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_forest },
-      { type: "quiz_a", qNum: 2, answerText: "Đáp án đúng: C. Dãy 99 ngọn núi & rừng nguyên sinh", explanation: "Phú Quốc sở hữu dãy 99 ngọn núi trải dài từ Bắc xuống Nam với đỉnh Núi Chúa cao 603m và Vườn Quốc gia rộng lớn.", wikiQuery: "Suoi Tranh Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_forest },
-      { type: "quiz_q", qNum: 3, points: 10, question: "Vì sao Phú Quốc có lợi thế khai thác du lịch suốt 4 mùa?", options: ["A. Khí hậu ôn hòa ~27°C, rất ít bão", "B. Có tuyết rơi vào mùa đông", "C. Nằm gần đường xích đạo nên không mưa", "D. Nhiệt độ luôn dưới 18°C"], correctIndex: 0, wikiQuery: "Sunset Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_sunset },
-      { type: "quiz_a", qNum: 3, answerText: "Đáp án đúng: A. Khí hậu ôn hòa ~27°C, rất ít bão", explanation: "Nhờ nằm sâu trong vịnh Thái Lan, Phú Quốc được che chắn tốt, ít chịu ảnh hưởng của bão lớn, nắng ấm quanh năm.", wikiQuery: "Sunset Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_sunset },
-      { type: "quiz_q", qNum: 4, points: 10, question: "Di tích lịch sử Quốc gia đặc biệt nào nằm ở phía Nam đảo Phú Quốc?", options: ["A. Thành cổ Quảng Trị", "B. Nhà tù Phú Quốc", "C. Địa đạo Củ Chi", "D. Dinh Độc Lập"], correctIndex: 1, wikiQuery: "Phu Quoc prison", imgUrl: PHU_QUOC_IMAGES.pq_prison },
-      { type: "quiz_a", qNum: 4, answerText: "Đáp án đúng: B. Nhà tù Phú Quốc", explanation: "Di tích Nhà tù Phú Quốc (tại An Thới) là minh chứng hào hùng cho tinh thần yêu nước bất khuất của các chiến sĩ cách mạng.", wikiQuery: "Phu Quoc prison", imgUrl: PHU_QUOC_IMAGES.pq_prison },
-      { type: "quiz_q", qNum: 5, points: 10, question: "Phú Quốc chính thức trở thành Thành phố đảo đầu tiên của Việt Nam vào năm nào?", options: ["A. Năm 2015", "B. Năm 2018", "C. Năm 2024", "D. Năm 2021"], correctIndex: 3, wikiQuery: "Bai Sao Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_bai_sao },
-      { type: "quiz_a", qNum: 5, answerText: "Đáp án đúng: D. Năm 2021", explanation: "Ngày 01/01/2021, Nghị quyết thành lập Thành phố Phú Quốc chính thức có hiệu lực, đưa Phú Quốc thành thành phố đảo đầu tiên của nước ta.", wikiQuery: "Bai Sao Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_bai_sao },
-      { type: "quiz_q", qNum: 6, points: 10, question: "Đặc sản truyền thống nào của Phú Quốc đầu tiên tại Việt Nam được Liên minh Châu Âu (EU) bảo hộ chỉ dẫn địa lý?", options: ["A. Nước mắm Phú Quốc", "B. Rượu sim rừng", "C. Bánh tét mật cật", "D. Khô cá thiều"], correctIndex: 0, wikiQuery: "Nuoc mam Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_fish_sauce },
-      { type: "quiz_a", qNum: 6, answerText: "Đáp án đúng: A. Nước mắm Phú Quốc", explanation: "Với lịch sử hơn 200 năm ủ chượp cá cơm than trong thùng gỗ bời lời, nước mắm Phú Quốc đã đạt chứng nhận chỉ dẫn địa lý của EU.", wikiQuery: "Nuoc mam Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_fish_sauce },
-      { type: "quiz_q", qNum: 7, points: 10, question: "Ngôi miếu tâm linh nổi tiếng nằm trên ghềnh đá ngay cửa biển Dương Đông là địa danh nào?", options: ["A. Chùa Một Cột", "B. Tháp Bà Ponagar", "C. Dinh Cậu", "D. Miếu Bà Chúa Xứ"], correctIndex: 2, wikiQuery: "Dinh Cau Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_dinh_cau },
-      { type: "quiz_a", qNum: 7, answerText: "Đáp án đúng: C. Dinh Cậu", explanation: "Dinh Cậu là biểu tượng tín ngưỡng lâu đời của ngư dân Phú Quốc, nơi tổ chức lễ hội cầu ngư vào ngày 15–16/10 Âm lịch.", wikiQuery: "Dinh Cau Phu Quoc", imgUrl: PHU_QUOC_IMAGES.pq_dinh_cau },
-      { type: "quiz_q", qNum: 8, points: 10, question: "Làng chài nào ở Bắc Đảo được mệnh danh là 'Vương quốc sao biển đỏ'?", options: ["A. Làng chài Hàm Ninh", "B. Làng chài Rạch Vẹm", "C. Làng chài Cửa Cạn", "D. Làng chài Gành Dầu"], correctIndex: 1, wikiQuery: "Phu Quoc beach", imgUrl: PHU_QUOC_IMAGES.pq_fishing_village },
-      { type: "quiz_a", qNum: 8, answerText: "Đáp án đúng: B. Làng chài Rạch Vẹm", explanation: "Vào mùa khô (tháng 11 – tháng 4), hàng ngàn cá thể sao biển đỏ tập trung về làn nước trong xanh tại Rạch Vẹm.", wikiQuery: "Phu Quoc beach", imgUrl: PHU_QUOC_IMAGES.pq_fishing_village },
-      { type: "quiz_q", qNum: 9, points: 10, question: "Tuyến cáp treo vượt biển đạt kỷ lục Guinness dài nhất thế giới tại Nam Đảo nối An Thới với đảo nào?", options: ["A. Hòn Móng Tay", "B. Hòn Gầm Ghì", "C. Hòn Mây Rút", "D. Hòn Thơm"], correctIndex: 3, wikiQuery: "Hon Thom cable car", imgUrl: PHU_QUOC_IMAGES.pq_cable_car },
-      { type: "quiz_a", qNum: 9, answerText: "Đáp án đúng: D. Hòn Thơm", explanation: "Cáp treo Hòn Thơm dài 7.899,9m, giúp du khách ngắm trọn vẻ đẹp quần đảo An Thới từ trên cao.", wikiQuery: "Hon Thom cable car", imgUrl: PHU_QUOC_IMAGES.pq_cable_car },
-      { type: "quiz_q", qNum: 10, points: 20, question: "⭐ CÂU HỎI ĐẶC BIỆT (+20 ĐIỂM): Chính sách thị thực (visa) ưu đãi đặc biệt dành cho khách quốc tế đến Phú Quốc là gì?", options: ["A. Miễn thị thực 7 ngày", "B. Miễn thị thực 3 ngày", "C. Miễn thị thực lên đến 30 ngày", "D. Bắt buộc xin visa trước 1 tháng"], correctIndex: 2, wikiQuery: "Phu Quoc airport", imgUrl: PHU_QUOC_IMAGES.pq_airport },
-      { type: "quiz_a", qNum: 10, answerText: "Đáp án đúng: C. Miễn thị thực lên đến 30 ngày", explanation: "Khách nước ngoài nhập cảnh trực tiếp vào Phú Quốc được miễn thị thực tối đa 30 ngày – lợi thế cạnh tranh lớn thu hút du khách toàn cầu.", wikiQuery: "Phu Quoc airport", imgUrl: PHU_QUOC_IMAGES.pq_airport },
-      { type: "ending", title: "CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE BÀI THUYẾT TRÌNH!", subtitle: "Đảo Ngọc Phú Quốc – Hành trình vươn tầm xanh & bền vững", imgUrl: PHU_QUOC_IMAGES.pq_sunset }
+      // SLIDE 1: TRANG BÌA (CỐ ĐỊNH ẢNH BIỂN XANH NẮNG VÀNG RỰC RỠ)
+      {
+        type: "cover",
+        title: "ĐẢO NGỌC PHÚ QUỐC",
+        subtitle: "VẺ ĐẸP TIỀM ẨN & KHÁT VỌNG VƯƠN TẦM",
+        customUploaded: true,
+        imgUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=90"
+      },
+      // SLIDE 2: GIỚI THIỆU 6 THÀNH VIÊN
+      {
+        type: "team",
+        badge: "THÀNH VIÊN THỰC HIỆN",
+        title: "ĐỘI NGŨ THỰC HIỆN & PHÂN CÔNG NHIỆM VỤ",
+        wikiQuery: "Phu Quoc island",
+        imgUrl: PHU_QUOC_IMAGES.pq_satellite
+      },
+      // SLIDE 3 - 6: CHẶNG 1 - ĐỊA LÝ & TỰ NHIÊN
+      {
+        type: "split",
+        chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN",
+        title: "Vị Trí Chiến Lược & Quy Mô",
+        highlight: "589,27 km² • Đảo lớn nhất Việt Nam",
+        bullets: [
+          "Nằm trọn trong vùng biển vịnh Thái Lan.",
+          "Gồm 22 hòn đảo lớn nhỏ giàu tiềm năng.",
+          "Cửa ngõ giao thương hàng hải Đông Nam Á."
+        ],
+        imgUrl: PHU_QUOC_IMAGES.pq_satellite,
+        caption: "Ảnh chụp vệ tinh thực tế toàn cảnh Đảo Ngọc Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN",
+        title: "Địa Hình 99 Ngọn Núi & Rừng Nguyên Sinh",
+        highlight: "Vườn Quốc Gia chiếm 70% diện tích",
+        bullets: [
+          "Dãy 99 ngọn núi chạy dài từ Bắc xuống Nam.",
+          "Đỉnh Núi Chúa cao 603m – nóc nhà đảo ngọc.",
+          "Khu dự trữ sinh quyển thế giới của UNESCO."
+        ],
+        wikiQuery: "Suoi Tranh Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_forest,
+        caption: "Rừng nguyên sinh & suối tự nhiên tại Vườn Quốc gia Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN",
+        title: "Hệ Sinh Thái Biển Đa Dạng",
+        highlight: "Hơn 100 loài san hô cứng & mềm",
+        bullets: [
+          "Tập trung dày đặc ở quần đảo An Thới.",
+          "Thảm cỏ biển rộng lớn – nơi trú ngụ bò biển.",
+          "Nước biển trong xanh nhìn thấu đáy 10–15m."
+        ],
+        customUploaded: true,
+        imgUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=88",
+        caption: "Bờ biển hàng dừa xanh & làn nước trong vắt tại Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 1 • ĐỊA LÝ & TỰ NHIÊN",
+        title: "Khí Hậu Ôn Hòa – Du Lịch 4 Mùa",
+        highlight: "Nhiệt độ trung bình 27°C quanh năm",
+        bullets: [
+          "Chia 2 mùa rõ rệt: Mùa khô & Mùa mưa.",
+          "Ít chịu ảnh hưởng trực tiếp của bão lớn.",
+          "Lợi thế vàng đón khách quốc tế suốt năm."
+        ],
+        wikiQuery: "Sunset in Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_sunset,
+        caption: "Hoàng hôn nắng ấm quanh năm trên bờ biển Phú Quốc"
+      },
+
+      // SLIDE 7 - 10: CHẶNG 2 - LỊCH SỬ & VĂN HÓA
+      {
+        type: "timeline",
+        chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA",
+        title: "Dòng Chảy Lịch Sử Hình Thành",
+        milestones: [
+          { year: "Thế kỷ XVII", label: "Khai hoang mở cõi", desc: "Dấu ấn danh nhân Mạc Cửu lập nên 7 xã thôn trù phú." },
+          { year: "1946 – 1973", label: "Di tích Nhà tù Phú Quốc", desc: "Biểu tượng ý chí kiên trung của các chiến sĩ cách mạng." },
+          { year: "Năm 2021", label: "Thành phố Đảo đầu tiên", desc: "Chính thức thành lập TP. Phú Quốc trực thuộc Kiên Giang." }
+        ],
+        wikiQuery: "Phu Quoc Prison",
+        imgUrl: PHU_QUOC_IMAGES.pq_prison,
+        caption: "Di tích lịch sử Quốc gia đặc biệt Nhà tù Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA",
+        title: "Nước Mắm Truyền Thống Hơn 200 Năm",
+        highlight: "Sản phẩm Việt đầu tiên đạt Chỉ dẫn địa lý EU",
+        bullets: [
+          "Ủ chượp từ cá cơm than tươi & muối biển.",
+          "Chín tự nhiên trong thùng gỗ bời lời 12 tháng.",
+          "Độ đạm cao, màu cánh gián thơm lừng đặc trưng."
+        ],
+        wikiQuery: "Fish sauce Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_fish_sauce,
+        caption: "Nhà thùng ủ chượp nước mắm truyền thống tại Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA",
+        title: "Vương Quốc Hồ Tiêu & Ngọc Trai",
+        highlight: "Tinh hoa từ đất đỏ & đại dương",
+        bullets: [
+          "Hồ tiêu Phú Quốc hạt mẩy, cay nồng tự nhiên.",
+          "Vùng biển êm sóng lý tưởng nuôi cấy ngọc trai.",
+          "Điểm tham quan trải nghiệm hút khách du lịch."
+        ],
+        wikiQuery: "Pepper farm Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_pepper,
+        caption: "Vườn hồ tiêu đặc sản tại Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 2 • LỊCH SỬ & VĂN HÓA",
+        title: "Văn Hóa Tâm Linh: Lễ Hội Dinh Cậu",
+        highlight: "Tổ chức ngày 15 – 16 tháng 10 Âm lịch",
+        bullets: [
+          "Ngôi miếu cổ nằm trên ghềnh đá vươn ra biển.",
+          "Nghi thức cầu mưa thuận gió hòa của ngư dân.",
+          "Gắn kết cộng đồng biển đảo qua nhiều thế hệ."
+        ],
+        wikiQuery: "Dinh Cau Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_dinh_cau,
+        caption: "Dinh Cậu uy nghi bên cửa biển Dương Đông, Phú Quốc"
+      },
+
+      // SLIDE 11: SÂN KHẤU BẢN ĐỒ VỆ TINH 3D THỰC TẾ
+      {
+        type: "map3d",
+        chapter: "CHẶNG 3 • BẢN ĐỒ VỆ TINH 3D THỰC TẾ",
+        title: "TOUR DU LỊCH XUYÊN ĐẢO PHÚ QUỐC 3D"
+      },
+
+      // SLIDE 12 - 16: 5 ĐIỂM ĐẾN NỔI BẬT TỪ BẮC XUỐNG NAM
+      {
+        type: "split",
+        chapter: "CHẶNG 3 • ĐIỂM ĐẾN 1 (BẮC ĐẢO)",
+        title: "Bãi Dài & Siêu Quần Thể Grand World",
+        highlight: "Top bãi biển hoang sơ đẹp nhất hành tinh",
+        bullets: [
+          "Đường bờ biển cát vàng mịn trải dài 15km.",
+          "Tổ hợp VinWonders & Safari bán hoang dã lớn nhất.",
+          "Thành phố không ngủ sầm uất suốt 24/7."
+        ],
+        wikiQuery: "Phu Quoc beach",
+        imgUrl: PHU_QUOC_IMAGES.pq_bai_dai,
+        caption: "Bờ biển Bãi Dài cát vàng biển xanh tại Bắc Đảo Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 3 • ĐIỂM ĐẾN 2 (BẮC ĐẢO)",
+        title: "Làng Chài Rạch Vẹm",
+        highlight: "Vương quốc sao biển đỏ tự nhiên",
+        bullets: [
+          "Nước biển cạn, trong vắt như pha lê.",
+          "Mùa sao biển đỏ rực từ tháng 11 đến tháng 4.",
+          "Thưởng thức hải sản tươi sống trên nhà bè."
+        ],
+        wikiQuery: "Ham Ninh fishing village Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_fishing_village,
+        caption: "Nhà bè & cảnh sắc làng chài ven biển tại Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 3 • ĐIỂM ĐẾN 3 (TRUNG TÂM)",
+        title: "Dinh Cậu & Chợ Đêm Dương Đông",
+        highlight: "Trái tim ẩm thực & nhịp sống về đêm",
+        bullets: [
+          "Ngắm hoàng hôn tím rực đẹp nhất đảo ngọc.",
+          "Thiên đường hải sản & đặc sản địa phương.",
+          "Không gian giao lưu văn hóa bản địa sôi động."
+        ],
+        wikiQuery: "Phu Quoc Night Market",
+        imgUrl: PHU_QUOC_IMAGES.pq_night_market,
+        caption: "Không khí sầm uất tại Chợ đêm Dương Đông, Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 3 • ĐIỂM ĐẾN 4 (NAM ĐẢO)",
+        title: "Cáp Treo 3 Dây Vượt Biển Hòn Thơm",
+        highlight: "Kỷ lục Guinness dài nhất thế giới (7.899,9m)",
+        bullets: [
+          "Nối thị trấn An Thới qua các đảo nhỏ tới Hòn Thơm.",
+          "Thu trọn đại dương xanh ngọc từ độ cao 174m.",
+          "Trải nghiệm công viên nước Aquatopia đẳng cấp."
+        ],
+        wikiQuery: "Hon Thom cable car",
+        imgUrl: PHU_QUOC_IMAGES.pq_cable_car,
+        caption: "Tuyến cáp treo vượt biển Hòn Thơm tại Nam Đảo Phú Quốc"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 3 • ĐIỂM ĐẾN 5 (NAM ĐẢO)",
+        title: "Thị Trấn Hoàng Hôn & Cầu Hôn",
+        highlight: "Biểu tượng kiến trúc & nghệ thuật mới",
+        bullets: [
+          "Kiến trúc Địa Trung Hải rực rỡ sắc màu bên biển.",
+          "Cầu Hôn (Kiss Bridge) độc đáo không chạm nhau.",
+          "Sân khấu show diễn đa phương tiện tầm cỡ quốc tế."
+        ],
+        wikiQuery: "An Thoi Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_sunset_town,
+        caption: "Cảnh quan biển đảo khu vực An Thới – Nam Phú Quốc"
+      },
+
+      // SLIDE 17 - 21: CHẶNG 4 - TIỀM NĂNG & DU LỊCH XANH
+      {
+        type: "chart",
+        chapter: "CHẶNG 4 • TIỀM NĂNG PHÁT TRIỂN",
+        title: "Tốc Độ Tăng Trưởng Khách Du Lịch Vượt Bậc",
+        stats: [
+          { year: "2015", val: "1,45 triệu", pct: 24, color: "bg-sky-400" },
+          { year: "2019", val: "5,10 triệu", pct: 76, color: "bg-cyan-400" },
+          { year: "2023", val: "5,57 triệu", pct: 84, color: "bg-emerald-400" },
+          { year: "2024", val: "5,97 triệu", pct: 95, color: "bg-amber-400" }
+        ],
+        note: "Khách quốc tế tăng trưởng bứt phá hơn 70% mỗi năm!",
+        wikiQuery: "Resort in Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_resort
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 4 • TIỀM NĂNG PHÁT TRIỂN",
+        title: "Đòn Bẩy Hạ Tầng & Chính Sách Mở Cửa",
+        highlight: "Miễn thị thực 30 ngày cho mọi du khách quốc tế",
+        bullets: [
+          "Sân bay Quốc tế Phú Quốc kết nối hàng chục đường bay thẳng.",
+          "Cảng hành khách quốc tế đón siêu du thuyền 5 sao.",
+          "Chính sách miễn visa 30 ngày duy nhất tại Việt Nam."
+        ],
+        wikiQuery: "Phu Quoc International Airport",
+        imgUrl: PHU_QUOC_IMAGES.pq_airport,
+        caption: "Cảng hàng không Quốc tế Phú Quốc hiện đại"
+      },
+      {
+        type: "pillars",
+        chapter: "CHẶNG 4 • TIỀM NĂNG PHÁT TRIỂN",
+        title: "4 Trụ Cột Sản Phẩm Du Lịch Mũi Nhọn",
+        pillars: [
+          { icon: "🏨", name: "Nghỉ Dưỡng Cao Cấp", desc: "Hệ thống Resort 5–6 sao đẳng cấp quốc tế.", img: PHU_QUOC_IMAGES.pq_resort, wikiQuery: "Resort Phu Quoc" },
+          { icon: "🤿", name: "Sinh Thái Biển Rừng", desc: "Lặn ngắm san hô, xuyên rừng nguyên sinh.", img: PHU_QUOC_IMAGES.pq_an_thoi, wikiQuery: "An Thoi Phu Quoc" },
+          { icon: "🏯", name: "Văn Hóa – Lịch Sử", desc: "Tham quan di tích, trải nghiệm làng nghề.", img: PHU_QUOC_IMAGES.pq_prison, wikiQuery: "Dinh Cau Phu Quoc" },
+          { icon: "🎡", name: "Giải Trí & Kinh Tế Đêm", desc: "Show diễn nghệ thuật, phố đi bộ, ẩm thực.", img: PHU_QUOC_IMAGES.pq_night_market, wikiQuery: "Phu Quoc Night Market" }
+        ]
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 4 • THÁCH THỨC & GIẢI PHÁP",
+        title: "Thách Thức Trong Phát Triển Nóng",
+        highlight: "Áp lực lớn lên môi trường sinh thái đảo",
+        bullets: [
+          "Rác thải nhựa đại dương & xử lý nước thải đô thị.",
+          "Suy giảm diện tích rạn san hô tự nhiên ven bờ.",
+          "Cần nâng cao chất lượng nhân lực du lịch bản địa."
+        ],
+        wikiQuery: "An Thoi Islands Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_an_thoi,
+        caption: "Bảo vệ hệ sinh thái biển đảo Phú Quốc là nhiệm vụ cấp thiết"
+      },
+      {
+        type: "split",
+        chapter: "CHẶNG 4 • THÁCH THỨC & GIẢI PHÁP",
+        title: "Tương Lai: Đảo Ngọc Xanh & Bền Vững",
+        highlight: "Hướng tới trung tâm du lịch sinh thái tầm cỡ châu Á",
+        bullets: [
+          "Chuyển đổi xanh: Giảm rác thải nhựa, dùng năng lượng sạch.",
+          "Bảo tồn Vườn Quốc gia & khu bảo tồn biển.",
+          "Phát triển du lịch gắn với bản sắc địa phương."
+        ],
+        wikiQuery: "Bai Sao Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_bai_sao,
+        caption: "Giữ gìn vẻ đẹp biển xanh cát trắng bền vững tại Phú Quốc"
+      },
+
+      // SLIDE 22: MÀN HÌNH KHỞI ĐỘNG MINI GAME
+      {
+        type: "game_intro",
+        badge: "CHẶNG 5 • ĐẤU TRƯỜNG TƯƠNG TÁC",
+        title: "MINI GAME: CHINH PHỤC ĐẢO NGỌC",
+        subtitle: "10 CÂU HỎI TRẮC NGHIỆM TRỰC TIẾP TRÊN MÀN HÌNH",
+        imgUrl: PHU_QUOC_IMAGES.pq_cable_car
+      },
+
+      // SLIDE 23 - 42: 10 CÂU HỎI MINI GAME
+      {
+        type: "quiz_q",
+        qNum: 1,
+        points: 10,
+        question: "Đảo Phú Quốc nằm trong vùng biển nào của Việt Nam?",
+        options: ["A. Vịnh Bắc Bộ", "B. Vịnh Hạ Long", "C. Biển Đông phía Bắc", "D. Vịnh Thái Lan"],
+        correctIndex: 3,
+        wikiQuery: "Phu Quoc island",
+        imgUrl: PHU_QUOC_IMAGES.pq_satellite
+      },
+      {
+        type: "quiz_a",
+        qNum: 1,
+        answerText: "Đáp án đúng: D. Vịnh Thái Lan",
+        explanation: "Phú Quốc nằm trọn trong vịnh Thái Lan (tỉnh Kiên Giang), có diện tích 589,27 km² – là hòn đảo lớn nhất Việt Nam.",
+        wikiQuery: "Phu Quoc island",
+        imgUrl: PHU_QUOC_IMAGES.pq_satellite
+      },
+      {
+        type: "quiz_q",
+        qNum: 2,
+        points: 10,
+        question: "Địa hình tự nhiên của đảo Phú Quốc nổi tiếng với đặc điểm nào?",
+        options: ["A. Đồng bằng châu thổ rộng lớn", "B. Sa mạc cát trắng mênh mông", "C. Dãy 99 ngọn núi & rừng nguyên sinh", "D. Cao nguyên đá vôi"],
+        correctIndex: 2,
+        wikiQuery: "Suoi Tranh Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_forest
+      },
+      {
+        type: "quiz_a",
+        qNum: 2,
+        answerText: "Đáp án đúng: C. Dãy 99 ngọn núi & rừng nguyên sinh",
+        explanation: "Phú Quốc sở hữu dãy 99 ngọn núi trải dài từ Bắc xuống Nam với đỉnh Núi Chúa cao 603m và Vườn Quốc gia rộng lớn.",
+        wikiQuery: "Suoi Tranh Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_forest
+      },
+      {
+        type: "quiz_q",
+        qNum: 3,
+        points: 10,
+        question: "Vì sao Phú Quốc có lợi thế khai thác du lịch suốt 4 mùa?",
+        options: ["A. Khí hậu ôn hòa ~27°C, rất ít bão", "B. Có tuyết rơi vào mùa đông", "C. Nằm gần đường xích đạo nên không mưa", "D. Nhiệt độ luôn dưới 18°C"],
+        correctIndex: 0,
+        wikiQuery: "Sunset Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_sunset
+      },
+      {
+        type: "quiz_a",
+        qNum: 3,
+        answerText: "Đáp án đúng: A. Khí hậu ôn hòa ~27°C, rất ít bão",
+        explanation: "Nhờ nằm sâu trong vịnh Thái Lan, Phú Quốc được che chắn tốt, ít chịu ảnh hưởng của bão lớn, nắng ấm quanh năm.",
+        wikiQuery: "Sunset Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_sunset
+      },
+      {
+        type: "quiz_q",
+        qNum: 4,
+        points: 10,
+        question: "Di tích lịch sử Quốc gia đặc biệt nào nằm ở phía Nam đảo Phú Quốc?",
+        options: ["A. Thành cổ Quảng Trị", "B. Nhà tù Phú Quốc", "C. Địa đạo Củ Chi", "D. Dinh Độc Lập"],
+        correctIndex: 1,
+        wikiQuery: "Phu Quoc prison",
+        imgUrl: PHU_QUOC_IMAGES.pq_prison
+      },
+      {
+        type: "quiz_a",
+        qNum: 4,
+        answerText: "Đáp án đúng: B. Nhà tù Phú Quốc",
+        explanation: "Di tích Nhà tù Phú Quốc (tại An Thới) là minh chứng hào hùng cho tinh thần yêu nước bất khuất của các chiến sĩ cách mạng.",
+        wikiQuery: "Phu Quoc prison",
+        imgUrl: PHU_QUOC_IMAGES.pq_prison
+      },
+      {
+        type: "quiz_q",
+        qNum: 5,
+        points: 10,
+        question: "Phú Quốc chính thức trở thành Thành phố đảo đầu tiên của Việt Nam vào năm nào?",
+        options: ["A. Năm 2015", "B. Năm 2018", "C. Năm 2024", "D. Năm 2021"],
+        correctIndex: 3,
+        wikiQuery: "Bai Sao Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_bai_sao
+      },
+      {
+        type: "quiz_a",
+        qNum: 5,
+        answerText: "Đáp án đúng: D. Năm 2021",
+        explanation: "Ngày 01/01/2021, Nghị quyết thành lập Thành phố Phú Quốc chính thức có hiệu lực, đưa Phú Quốc thành thành phố đảo đầu tiên của nước ta.",
+        wikiQuery: "Bai Sao Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_bai_sao
+      },
+      {
+        type: "quiz_q",
+        qNum: 6,
+        points: 10,
+        question: "Đặc sản truyền thống nào của Phú Quốc đầu tiên tại Việt Nam được Liên minh Châu Âu (EU) bảo hộ chỉ dẫn địa lý?",
+        options: ["A. Nước mắm Phú Quốc", "B. Rượu sim rừng", "C. Bánh tét mật cật", "D. Khô cá thiều"],
+        correctIndex: 0,
+        wikiQuery: "Nuoc mam Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_fish_sauce
+      },
+      {
+        type: "quiz_a",
+        qNum: 6,
+        answerText: "Đáp án đúng: A. Nước mắm Phú Quốc",
+        explanation: "Với lịch sử hơn 200 năm ủ chượp cá cơm than trong thùng gỗ bời lời, nước mắm Phú Quốc đã đạt chứng nhận chỉ dẫn địa lý của EU.",
+        wikiQuery: "Nuoc mam Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_fish_sauce
+      },
+      {
+        type: "quiz_q",
+        qNum: 7,
+        points: 10,
+        question: "Ngôi miếu tâm linh nổi tiếng nằm trên ghềnh đá ngay cửa biển Dương Đông là địa danh nào?",
+        options: ["A. Chùa Một Cột", "B. Tháp Bà Ponagar", "C. Dinh Cậu", "D. Miếu Bà Chúa Xứ"],
+        correctIndex: 2,
+        wikiQuery: "Dinh Cau Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_dinh_cau
+      },
+      {
+        type: "quiz_a",
+        qNum: 7,
+        answerText: "Đáp án đúng: C. Dinh Cậu",
+        explanation: "Dinh Cậu là biểu tượng tín ngưỡng lâu đời của ngư dân Phú Quốc, nơi tổ chức lễ hội cầu ngư vào ngày 15–16/10 Âm lịch.",
+        wikiQuery: "Dinh Cau Phu Quoc",
+        imgUrl: PHU_QUOC_IMAGES.pq_dinh_cau
+      },
+      {
+        type: "quiz_q",
+        qNum: 8,
+        points: 10,
+        question: "Làng chài nào ở Bắc Đảo được mệnh danh là 'Vương quốc sao biển đỏ'?",
+        options: ["A. Làng chài Hàm Ninh", "B. Làng chài Rạch Vẹm", "C. Làng chài Cửa Cạn", "D. Làng chài Gành Dầu"],
+        correctIndex: 1,
+        wikiQuery: "Phu Quoc beach",
+        imgUrl: PHU_QUOC_IMAGES.pq_fishing_village
+      },
+      {
+        type: "quiz_a",
+        qNum: 8,
+        answerText: "Đáp án đúng: B. Làng chài Rạch Vẹm",
+        explanation: "Vào mùa khô (tháng 11 – tháng 4), hàng ngàn cá thể sao biển đỏ tập trung về làn nước trong xanh tại Rạch Vẹm.",
+        wikiQuery: "Phu Quoc beach",
+        imgUrl: PHU_QUOC_IMAGES.pq_fishing_village
+      },
+      {
+        type: "quiz_q",
+        qNum: 9,
+        points: 10,
+        question: "Tuyến cáp treo vượt biển đạt kỷ lục Guinness dài nhất thế giới tại Nam Đảo nối An Thới với đảo nào?",
+        options: ["A. Hòn Móng Tay", "B. Hòn Gầm Ghì", "C. Hòn Mây Rút", "D. Hòn Thơm"],
+        correctIndex: 3,
+        wikiQuery: "Hon Thom cable car",
+        imgUrl: PHU_QUOC_IMAGES.pq_cable_car
+      },
+      {
+        type: "quiz_a",
+        qNum: 9,
+        answerText: "Đáp án đúng: D. Hòn Thơm",
+        explanation: "Cáp treo Hòn Thơm dài 7.899,9m, giúp du khách ngắm trọn vẻ đẹp quần đảo An Thới từ trên cao.",
+        wikiQuery: "Hon Thom cable car",
+        imgUrl: PHU_QUOC_IMAGES.pq_cable_car
+      },
+      {
+        type: "quiz_q",
+        qNum: 10,
+        points: 20,
+        question: "⭐ CÂU HỎI ĐẶC BIỆT (+20 ĐIỂM): Chính sách thị thực (visa) ưu đãi đặc biệt dành cho khách quốc tế đến Phú Quốc là gì?",
+        options: ["A. Miễn thị thực 7 ngày", "B. Miễn thị thực 3 ngày", "C. Miễn thị thực lên đến 30 ngày", "D. Bắt buộc xin visa trước 1 tháng"],
+        correctIndex: 2,
+        wikiQuery: "Phu Quoc airport",
+        imgUrl: PHU_QUOC_IMAGES.pq_airport
+      },
+      {
+        type: "quiz_a",
+        qNum: 10,
+        answerText: "Đáp án đúng: C. Miễn thị thực lên đến 30 ngày",
+        explanation: "Khách nước ngoài nhập cảnh trực tiếp vào Phú Quốc được miễn thị thực tối đa 30 ngày – lợi thế cạnh tranh lớn thu hút du khách toàn cầu.",
+        wikiQuery: "Phu Quoc airport",
+        imgUrl: PHU_QUOC_IMAGES.pq_airport
+      },
+
+      // SLIDE 43: KẾT THÚC
+      {
+        type: "ending",
+        title: "CẢM ƠN THẦY CÔ VÀ CÁC BẠN ĐÃ LẮNG NGHE BÀI THUYẾT TRÌNH!",
+        subtitle: "Đảo Ngọc Phú Quốc – Hành trình vươn tầm xanh & bền vững",
+        imgUrl: PHU_QUOC_IMAGES.pq_sunset
+      }
     ];
 
+    /*************************************************************************
+     * 5. TRẠNG THÁI ỨNG DỤNG & NẠP ẢNH WIKIMEDIA COMMONS CHUẨN PHÚ QUỐC
+     *************************************************************************/
     let currentSlide = 0;
     let fontScale = 1.0;
     let isEditMode = false;
     let totalScore = 0;
     let answeredQuestions = {};
+    let quizTimerInterval = null;
     let mapInstance = null;
     let activeGpsIndex = 0;
 
@@ -530,7 +1050,11 @@
       }
     }
 
+    /*************************************************************************
+     * 6. RENDER GIAO DIỆN TỪNG LOẠI SLIDE (CHỐNG CẮT MÉP TRÊN MỌI MÀN HÌNH)
+     *************************************************************************/
     function renderSlide(index) {
+      clearInterval(quizTimerInterval);
       if (mapInstance) {
         mapInstance.remove();
         mapInstance = null;
@@ -546,26 +1070,41 @@
 
       let html = '';
 
+      // 1. TRANG BÌA (SLIDE 1)
       if (slide.type === 'cover') {
         html = `
           <div class="slide-container justify-center items-center text-center relative overflow-hidden">
             <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()"
                  class="absolute inset-0 w-full h-full object-cover opacity-100 brightness-105 animate-bg-zoom" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#041322]/70 via-transparent to-[#041322]/25"></div>
+
             <div class="relative z-10 max-w-6xl px-6 py-5 rounded-3xl bg-[#041322]/55 backdrop-blur-md border border-white/30 shadow-2xl flex flex-col items-center gap-3 md:gap-4">
-              <h1 class="title-h1 text-white drop-shadow-[0_4px_16px_rgba(0,229,255,0.65)]" contenteditable="${isEditMode}">${slide.title}</h1>
-              <p class="title-h2 text-amber-300 font-bold drop-shadow-lg" contenteditable="${isEditMode}">${slide.subtitle}</p>
+              <h1 class="title-h1 text-white drop-shadow-[0_4px_16px_rgba(0,229,255,0.65)]" contenteditable="${isEditMode}">
+                ${slide.title}
+              </h1>
+              <p class="title-h2 text-amber-300 font-bold drop-shadow-lg" contenteditable="${isEditMode}">
+                ${slide.subtitle}
+              </p>
               <div class="mt-1 flex flex-wrap justify-center gap-4">
-                <button onclick="nextSlide()" class="touch-btn bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 px-7 py-2 text-[clamp(15px,1.7vw,28px)] shadow-2xl shadow-cyan-500/40">🚀 Bắt Đầu Hành Trình</button>
-                <button onclick="goToSlide(10)" class="touch-btn bg-slate-900/90 border-2 border-cyan-400 text-cyan-300 px-6 py-2 text-[clamp(15px,1.7vw,26px)]">🛰️ Khám Phá Bản Đồ 3D</button>
+                <button onclick="nextSlide()" class="touch-btn bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 px-7 py-2 text-[clamp(15px,1.7vw,28px)] shadow-2xl shadow-cyan-500/40">
+                  🚀 Bắt Đầu Hành Trình
+                </button>
+                <button onclick="goToSlide(10)" class="touch-btn bg-slate-900/90 border-2 border-cyan-400 text-cyan-300 px-6 py-2 text-[clamp(15px,1.7vw,26px)]">
+                  🛰️ Khám Phá Bản Đồ 3D
+                </button>
               </div>
             </div>
           </div>
         `;
-      } else if (slide.type === 'team') {
+      }
+
+      // 2. GIỚI THIỆU 6 THÀNH VIÊN (SLIDE 2)
+      else if (slide.type === 'team') {
         const cards = TEAM_MEMBERS.map((m, idx) => `
           <div class="glass-panel px-3 py-2 md:p-3.5 flex items-center gap-2.5 border border-white/20 min-h-0">
-            <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-gradient-to-br ${m.color} flex items-center justify-center text-[18px] md:text-[26px] shrink-0 shadow-md">${m.icon}</div>
+            <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-gradient-to-br ${m.color} flex items-center justify-center text-[18px] md:text-[26px] shrink-0 shadow-md">
+              ${m.icon}
+            </div>
             <div class="text-left min-w-0 flex-1">
               <div class="text-amber-300 font-bold text-[clamp(10px,0.95vw,16px)] leading-none">Thành viên ${idx + 1}</div>
               <div class="text-white font-extrabold text-[clamp(13px,1.35vw,24px)] leading-tight truncate mt-0.5" contenteditable="${isEditMode}">${m.name}</div>
@@ -576,16 +1115,22 @@
 
         html = `
           <div class="slide-container relative">
-            <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
+            <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()"
+                 class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
             <div class="relative z-10 flex items-center justify-between shrink-0">
               <span class="badge-text px-4 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300">👥 ${slide.badge}</span>
               <span class="badge-text text-slate-300">6 Thành Viên • Thời lượng 25 phút</span>
             </div>
             <h2 class="relative z-10 title-h2 text-center text-white shrink-0 my-0.5" contenteditable="${isEditMode}">${slide.title}</h2>
-            <div class="relative z-10 grid grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-3.5 flex-1 min-h-0 py-1">${cards}</div>
+            <div class="relative z-10 grid grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-3.5 flex-1 min-h-0 py-1">
+              ${cards}
+            </div>
           </div>
         `;
-      } else if (slide.type === 'split') {
+      }
+
+      // 3. SLIDE NỘI DUNG + ẢNH LỚN
+      else if (slide.type === 'split') {
         const bulletHTML = slide.bullets.map(b => `
           <li class="flex items-start gap-2.5">
             <span class="text-cyan-400 font-black shrink-0">✦</span>
@@ -596,16 +1141,25 @@
         html = `
           <div class="slide-container">
             <div class="flex items-center justify-between shrink-0">
-              <span class="badge-text px-4 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300">${slide.chapter}</span>
+              <span class="badge-text px-4 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300">
+                ${slide.chapter}
+              </span>
             </div>
+
             <div class="grid grid-cols-12 gap-5 items-center flex-1 min-h-0 my-1">
               <div class="col-span-6 flex flex-col justify-center gap-2 pr-1">
                 <h2 class="title-h2 text-white" contenteditable="${isEditMode}">${slide.title}</h2>
-                <div class="px-4 py-2 rounded-2xl bg-amber-400/15 border-l-4 border-amber-400 text-amber-300 font-bold text-[clamp(14px,1.4vw,25px)]" contenteditable="${isEditMode}">${slide.highlight}</div>
-                <ul class="body-text text-slate-100 space-y-1.5 mt-0.5">${bulletHTML}</ul>
+                <div class="px-4 py-2 rounded-2xl bg-amber-400/15 border-l-4 border-amber-400 text-amber-300 font-bold text-[clamp(14px,1.4vw,25px)]" contenteditable="${isEditMode}">
+                  ${slide.highlight}
+                </div>
+                <ul class="body-text text-slate-100 space-y-1.5 mt-0.5">
+                  ${bulletHTML}
+                </ul>
               </div>
+
               <div class="col-span-6 h-full min-h-0 flex flex-col">
-                <div onclick="openPhotoLightbox(this.querySelector('img').src, '${slide.caption.replace(/'/g, "\\'")}')" class="full-photo-box relative flex-1 min-h-0 rounded-2xl overflow-hidden border-2 border-cyan-400/40 shadow-2xl p-2 pb-10">
+                <div onclick="openPhotoLightbox(this.querySelector('img').src, '${slide.caption.replace(/'/g, "\\'")}')"
+                     class="full-photo-box relative flex-1 min-h-0 rounded-2xl overflow-hidden border-2 border-cyan-400/40 shadow-2xl p-2 pb-10">
                   <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" />
                   <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-3 text-center">
                     <span class="badge-text text-cyan-200" contenteditable="${isEditMode}">🔍 ${slide.caption}</span>
@@ -615,7 +1169,10 @@
             </div>
           </div>
         `;
-      } else if (slide.type === 'timeline') {
+      }
+
+      // 4. SLIDE TIMELINE LỊCH SỬ (SLIDE 7)
+      else if (slide.type === 'timeline') {
         const items = slide.milestones.map((m, idx) => `
           <div class="glass-panel px-3.5 py-2 md:p-3 border-l-4 ${idx === 2 ? 'border-amber-400' : 'border-cyan-400'}">
             <div class="text-amber-300 font-bold text-[clamp(14px,1.35vw,25px)]" contenteditable="${isEditMode}">${m.year} — ${m.label}</div>
@@ -630,17 +1187,25 @@
             </div>
             <h2 class="title-h2 text-white shrink-0" contenteditable="${isEditMode}">${slide.title}</h2>
             <div class="grid grid-cols-12 gap-5 items-center flex-1 min-h-0 my-1">
-              <div class="col-span-7 flex flex-col justify-center gap-2">${items}</div>
+              <div class="col-span-7 flex flex-col justify-center gap-2">
+                ${items}
+              </div>
               <div class="col-span-5 h-full min-h-0">
-                <div onclick="openPhotoLightbox(this.querySelector('img').src, '${slide.caption.replace(/'/g, "\\'")}')" class="full-photo-box relative h-full rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-2xl p-2 pb-10">
+                <div onclick="openPhotoLightbox(this.querySelector('img').src, '${slide.caption.replace(/'/g, "\\'")}')"
+                     class="full-photo-box relative h-full rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-2xl p-2 pb-10">
                   <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" />
-                  <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-amber-200">🔍 ${slide.caption}</div>
+                  <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-amber-200">
+                    🔍 ${slide.caption}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         `;
-      } else if (slide.type === 'map3d') {
+      }
+
+      // 5. SÂN KHẤU BẢN ĐỒ VỆ TINH 3D THỰC TẾ (SLIDE 11)
+      else if (slide.type === 'map3d') {
         const stopButtons = GPS_STOPS.map((st, idx) => `
           <button onclick="flyToGpsStop(${idx})" id="gps-btn-${idx}"
                   class="touch-btn w-full justify-start px-3 py-1.5 text-left text-[clamp(11px,1.2vw,21px)] border ${idx === activeGpsIndex ? 'bg-cyan-500 text-slate-950 border-white shadow-lg' : 'bg-slate-900/90 text-white border-cyan-500/40 hover:border-cyan-300'}">
@@ -655,14 +1220,22 @@
             <div class="flex items-center justify-between gap-3 shrink-0">
               <span class="badge-text px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300">🛰️ ${slide.chapter}</span>
               <h2 class="title-h2 text-white truncate">${slide.title}</h2>
-              <button onclick="openEarthModal()" class="touch-btn bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-4 py-1 text-[clamp(12px,1.25vw,21px)] shrink-0 shadow-xl">🌍 Google Earth 3D</button>
+              <button onclick="openEarthModal()" class="touch-btn bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-4 py-1 text-[clamp(12px,1.25vw,21px)] shrink-0 shadow-xl">
+                🌍 Google Earth 3D
+              </button>
             </div>
+
             <div class="grid grid-cols-12 gap-4 flex-1 min-h-0 my-1">
-              <div class="col-span-4 flex flex-col justify-between gap-1.5 min-h-0">${stopButtons}</div>
+              <div class="col-span-4 flex flex-col justify-between gap-1.5 min-h-0">
+                ${stopButtons}
+              </div>
+
               <div class="col-span-8 relative rounded-2xl border-2 border-cyan-400/50 shadow-2xl overflow-hidden bg-slate-900 min-h-0">
                 <div id="satellite-map"></div>
+
                 <div class="absolute bottom-2.5 left-2.5 right-2.5 glass-panel p-2 flex items-center gap-3 z-20 border border-amber-400/60">
-                  <img id="gps-preview-img" src="${curStop.fallback}" onerror="this.src=createOfflineArtSVG()" class="w-24 h-16 md:w-32 md:h-20 rounded-xl object-cover border border-white/40 shrink-0" />
+                  <img id="gps-preview-img" src="${curStop.fallback}" onerror="this.src=createOfflineArtSVG()"
+                       class="w-24 h-16 md:w-32 md:h-20 rounded-xl object-cover border border-white/40 shrink-0" />
                   <div class="flex-1 min-w-0">
                     <div id="gps-preview-title" class="text-amber-300 font-black text-[clamp(13px,1.35vw,23px)] truncate">${curStop.name}</div>
                     <p id="gps-preview-desc" class="text-white font-semibold text-[clamp(11px,1.1vw,20px)] leading-snug mt-0.5 line-clamp-2">${curStop.desc}</p>
@@ -672,7 +1245,10 @@
             </div>
           </div>
         `;
-      } else if (slide.type === 'chart') {
+      }
+
+      // 6. BIỂU ĐỒ TĂNG TRƯỞNG (SLIDE 17)
+      else if (slide.type === 'chart') {
         const bars = slide.stats.map(st => `
           <div class="flex flex-col items-center justify-end h-full flex-1 gap-1">
             <div class="text-amber-300 font-bold text-[clamp(12px,1.35vw,24px)] whitespace-nowrap">${st.val}</div>
@@ -691,20 +1267,31 @@
             <h2 class="title-h2 text-white text-center shrink-0" contenteditable="${isEditMode}">${slide.title}</h2>
             <div class="grid grid-cols-12 gap-5 flex-1 min-h-0 my-1">
               <div class="col-span-7 glass-panel p-3.5 md:p-5 flex flex-col justify-between min-h-0">
-                <div class="flex items-end justify-around flex-1 min-h-0 gap-3 pt-3 border-b-2 border-slate-600 pb-2">${bars}</div>
-                <p class="body-text text-emerald-300 text-center mt-2 font-bold shrink-0" contenteditable="${isEditMode}">🚀 ${slide.note}</p>
+                <div class="flex items-end justify-around flex-1 min-h-0 gap-3 pt-3 border-b-2 border-slate-600 pb-2">
+                  ${bars}
+                </div>
+                <p class="body-text text-emerald-300 text-center mt-2 font-bold shrink-0" contenteditable="${isEditMode}">
+                  🚀 ${slide.note}
+                </p>
               </div>
-              <div onclick="openPhotoLightbox(this.querySelector('img').src, 'Khu nghỉ dưỡng cao cấp tại Phú Quốc')" class="full-photo-box col-span-5 h-full min-h-0 rounded-2xl overflow-hidden border-2 border-cyan-400/40 relative shadow-2xl p-2 pb-10">
+              <div onclick="openPhotoLightbox(this.querySelector('img').src, 'Khu nghỉ dưỡng cao cấp tại Phú Quốc')"
+                   class="full-photo-box col-span-5 h-full min-h-0 rounded-2xl overflow-hidden border-2 border-cyan-400/40 relative shadow-2xl p-2 pb-10">
                 <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" />
-                <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-amber-200">🔍 Khu nghỉ dưỡng cao cấp tại Phú Quốc</div>
+                <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-amber-200">
+                  🔍 Khu nghỉ dưỡng cao cấp tại Phú Quốc
+                </div>
               </div>
             </div>
           </div>
         `;
-      } else if (slide.type === 'pillars') {
+      }
+
+      // 7. 4 TRỤ CỘT DU LỊCH (SLIDE 19)
+      else if (slide.type === 'pillars') {
         const cols = slide.pillars.map((p, pIdx) => `
           <div class="glass-panel overflow-hidden flex flex-col border border-cyan-400/35 shadow-xl min-h-0">
-            <div onclick="openPhotoLightbox(this.querySelector('img').src, '${p.name}')" class="full-photo-box h-[58%] w-full relative overflow-hidden shrink-0 p-1.5">
+            <div onclick="openPhotoLightbox(this.querySelector('img').src, '${p.name}')"
+                 class="full-photo-box h-[58%] w-full relative overflow-hidden shrink-0 p-1.5">
               <img id="pillar-img-${pIdx}" src="${p.img}" onerror="handleImgError(this, '${p.name}')" />
               <div class="absolute top-1.5 right-1.5 w-7 h-7 rounded-lg bg-slate-950/85 flex items-center justify-center text-[16px]">${p.icon}</div>
             </div>
@@ -721,17 +1308,28 @@
               <span class="badge-text px-4 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300">${slide.chapter}</span>
             </div>
             <h2 class="title-h2 text-white text-center shrink-0" contenteditable="${isEditMode}">${slide.title}</h2>
-            <div class="grid grid-cols-4 gap-3 flex-1 min-h-0 my-1">${cols}</div>
+            <div class="grid grid-cols-4 gap-3 flex-1 min-h-0 my-1">
+              ${cols}
+            </div>
           </div>
         `;
-      } else if (slide.type === 'game_intro') {
+      }
+
+      // 8. KHỞI ĐỘNG MINI GAME (SLIDE 22)
+      else if (slide.type === 'game_intro') {
         html = `
           <div class="slide-container justify-center items-center text-center relative">
-            <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none" />
+            <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()"
+                 class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none" />
             <div class="relative z-10 flex flex-col items-center w-full">
-              <span class="badge-text px-5 py-1.5 rounded-full bg-amber-500/20 border-2 border-amber-400 text-amber-300">🎮 ${slide.badge}</span>
-              <h1 class="title-h1 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-cyan-300 my-1">${slide.title}</h1>
+              <span class="badge-text px-5 py-1.5 rounded-full bg-amber-500/20 border-2 border-amber-400 text-amber-300">
+                🎮 ${slide.badge}
+              </span>
+              <h1 class="title-h1 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-cyan-300 my-1">
+                ${slide.title}
+              </h1>
               <p class="title-h2 text-cyan-200">${slide.subtitle}</p>
+
               <div class="glass-panel p-3 md:p-5 my-2 max-w-4xl w-full grid grid-cols-3 gap-3">
                 <div class="p-2 rounded-xl bg-slate-900/80 border border-cyan-400/40">
                   <div class="text-cyan-400 font-black text-[clamp(15px,1.8vw,30px)]">10 Câu</div>
@@ -742,15 +1340,21 @@
                   <div class="text-white text-[clamp(11px,1.1vw,20px)] font-bold">Câu 10 đặc biệt +20đ</div>
                 </div>
                 <div class="p-2 rounded-xl bg-slate-900/80 border border-amber-400/40">
-                  <div class="text-amber-300 font-black text-[clamp(15px,1.8vw,30px)]">Vô Hạn</div>
+                  <div class="text-amber-300 font-black text-[clamp(15px,1.8vw,30px)]">Tự Do</div>
                   <div class="text-white text-[clamp(11px,1.1vw,20px)] font-bold">Không giới hạn thời gian</div>
                 </div>
               </div>
-              <button onclick="nextSlide()" class="touch-btn bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-9 py-2 text-[clamp(15px,1.6vw,26px)] shadow-2xl shadow-amber-500/40">🔥 Vào Câu Hỏi Số 1 Ngay!</button>
+
+              <button onclick="nextSlide()" class="touch-btn bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-9 py-2 text-[clamp(15px,1.6vw,26px)] shadow-2xl shadow-amber-500/40">
+                🔥 Vào Câu Hỏi Số 1 Ngay!
+              </button>
             </div>
           </div>
         `;
-      } else if (slide.type === 'quiz_q') {
+      }
+
+      // 9. SLIDE CÂU HỎI MINI GAME
+      else if (slide.type === 'quiz_q') {
         const prevAns = answeredQuestions[slide.qNum];
         const optionBtns = slide.options.map((opt, idx) => {
           let btnStyle = "bg-slate-900/90 hover:bg-slate-800 text-white border-cyan-400/50";
@@ -774,25 +1378,37 @@
         html = `
           <div class="slide-container">
             <div class="flex items-center justify-between shrink-0">
-              <span class="badge-text px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300">❓ CÂU HỎI ${slide.qNum} / 10 (+${slide.points} ĐIỂM)</span>
+              <span class="badge-text px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300">
+                ❓ CÂU HỎI ${slide.qNum} / 10 (+${slide.points} ĐIỂM)
+              </span>
               <div class="flex items-center gap-3">
-                <div class="px-3.5 py-1 rounded-xl bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-black text-[clamp(13px,1.35vw,23px)]">⏳ Vô hạn thời gian</div>
-                <div class="px-3.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-black text-[clamp(13px,1.35vw,23px)]">Điểm: ${totalScore}</div>
+                <div class="px-3.5 py-1 rounded-xl bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-black text-[clamp(13px,1.35vw,23px)]">
+                  ⏳ Không giới hạn thời gian
+                </div>
+                <div class="px-3.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-black text-[clamp(13px,1.35vw,23px)]">
+                  Điểm: ${totalScore}
+                </div>
               </div>
             </div>
 
             <div class="grid grid-cols-12 gap-4 flex-1 min-h-0 my-1 items-center">
               <div class="col-span-8 flex flex-col justify-between h-full min-h-0 gap-2">
                 <div class="glass-panel p-3 md:p-4 border border-cyan-400/40">
-                  <h2 class="title-h2 text-white leading-snug" contenteditable="${isEditMode}">${slide.question}</h2>
+                  <h2 class="title-h2 text-white leading-snug" contenteditable="${isEditMode}">
+                    ${slide.question}
+                  </h2>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5 flex-1 items-center">${optionBtns}</div>
+                <div class="grid grid-cols-2 gap-2.5 flex-1 items-center">
+                  ${optionBtns}
+                </div>
               </div>
 
               <div onclick="openPhotoLightbox(this.querySelector('img').src, 'Hình ảnh gợi ý Câu ${slide.qNum}')"
                    class="full-photo-box col-span-4 h-full min-h-0 rounded-2xl overflow-hidden border-2 border-amber-400/50 relative shadow-xl p-2 pb-9">
                 <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" />
-                <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-amber-200">🔍 Chạm để phóng to ảnh gợi ý</div>
+                <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-amber-200">
+                  🔍 Chạm để phóng to ảnh gợi ý
+                </div>
               </div>
             </div>
 
@@ -801,11 +1417,16 @@
             </div>
           </div>
         `;
-      } else if (slide.type === 'quiz_a') {
+      }
+
+      // 10. SLIDE ĐÁP ÁN & GIẢI THÍCH MINI GAME
+      else if (slide.type === 'quiz_a') {
         html = `
           <div class="slide-container">
             <div class="flex items-center justify-between shrink-0">
-              <span class="badge-text px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300">✅ GIẢI ĐÁP CÂU HỎI ${slide.qNum} / 10</span>
+              <span class="badge-text px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300">
+                ✅ GIẢI ĐÁP CÂU HỎI ${slide.qNum} / 10
+              </span>
               <span class="badge-text text-amber-300">Tổng điểm hiện tại: ${totalScore} điểm</span>
             </div>
 
@@ -823,26 +1444,42 @@
                 <div onclick="openPhotoLightbox(this.querySelector('img').src, '${slide.answerText.replace(/'/g, "\\'")}')"
                      class="full-photo-box relative h-full rounded-2xl overflow-hidden border-2 border-emerald-400/50 shadow-2xl p-2 pb-10">
                   <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" />
-                  <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-emerald-200">🔍 Hình ảnh thực tế tại Phú Quốc</div>
+                  <div class="absolute bottom-0 inset-x-0 bg-slate-950/90 py-1.5 px-2 text-center badge-text text-emerald-200">
+                    🔍 Hình ảnh thực tế tại Phú Quốc
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         `;
-      } else if (slide.type === 'ending') {
+      }
+
+      // 11. TRANG KẾT THÚC & VINH DANH (SLIDE 43 - SẠCH CHỮ NỀN)
+      else if (slide.type === 'ending') {
         html = `
           <div class="slide-container justify-center items-center text-center relative">
-            <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />
+            <img id="active-slide-img" src="${slide.imgUrl}" onerror="this.src=createOfflineArtSVG()"
+                 class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />
             <div class="relative z-10 flex flex-col items-center">
-              <span class="badge-text px-5 py-1.5 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300">🏆 HOÀN THÀNH HÀNH TRÌNH KHÁM PHÁ PHÚ QUỐC</span>
-              <h1 class="title-h1 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-cyan-300 max-w-5xl my-2.5" contenteditable="${isEditMode}">${slide.title}</h1>
+              <span class="badge-text px-5 py-1.5 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300">
+                🏆 HOÀN THÀNH HÀNH TRÌNH KHÁM PHÁ PHÚ QUỐC
+              </span>
+              <h1 class="title-h1 text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-cyan-300 max-w-5xl my-2.5" contenteditable="${isEditMode}">
+                ${slide.title}
+              </h1>
               <p class="title-h2 text-cyan-200" contenteditable="${isEditMode}">${slide.subtitle}</p>
+
               <div class="glass-panel px-7 py-2.5 my-2.5 border-2 border-amber-400/60">
                 <div class="text-amber-300 font-black text-[clamp(15px,1.8vw,30px)]">🎉 TỔNG ĐIỂM MINI GAME CỦA LỚP: ${totalScore} / 110 ĐIỂM</div>
               </div>
+
               <div class="flex gap-4">
-                <button onclick="Confetti.launch(); SoundFX.correct();" class="touch-btn bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-7 py-2 text-[clamp(14px,1.45vw,24px)]">🎆 Bắn Pháo Hoa Chúc Mừng</button>
-                <button onclick="goToSlide(0)" class="touch-btn bg-slate-800 border-2 border-cyan-400 text-cyan-300 px-7 py-2 text-[clamp(14px,1.45vw,24px)]">🔄 Quay Lại Trang Đầu</button>
+                <button onclick="Confetti.launch(); SoundFX.correct();" class="touch-btn bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-7 py-2 text-[clamp(14px,1.45vw,24px)]">
+                  🎆 Bắn Pháo Hoa Chúc Mừng
+                </button>
+                <button onclick="goToSlide(0)" class="touch-btn bg-slate-800 border-2 border-cyan-400 text-cyan-300 px-7 py-2 text-[clamp(14px,1.45vw,24px)]">
+                  🔄 Quay Lại Trang Đầu
+                </button>
               </div>
             </div>
           </div>
@@ -857,6 +1494,9 @@
       }
     }
 
+    /*************************************************************************
+     * 7. BẢN ĐỒ VỆ TINH 3D THỰC TẾ
+     *************************************************************************/
     function initSatellite3DMap() {
       const startStop = GPS_STOPS[activeGpsIndex];
       try {
@@ -867,12 +1507,22 @@
             sources: {
               'esri-satellite': {
                 type: 'raster',
-                tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                tiles: [
+                  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+                ],
                 tileSize: 256,
                 attribution: 'Esri World Imagery Satellite'
               }
             },
-            layers: [{ id: 'satellite-layer', type: 'raster', source: 'esri-satellite', minzoom: 0, maxzoom: 19 }]
+            layers: [
+              {
+                id: 'satellite-layer',
+                type: 'raster',
+                source: 'esri-satellite',
+                minzoom: 0,
+                maxzoom: 19
+              }
+            ]
           },
           center: startStop.coords,
           zoom: startStop.zoom,
@@ -888,10 +1538,15 @@
           el.className = 'w-9 h-9 rounded-full bg-amber-400 border-2 border-slate-950 text-slate-950 font-black text-[18px] flex items-center justify-center shadow-2xl cursor-pointer';
           el.innerText = idx + 1;
           el.onclick = () => flyToGpsStop(idx);
-          new maplibregl.Marker({ element: el }).setLngLat(st.coords).addTo(mapInstance);
+
+          new maplibregl.Marker({ element: el })
+            .setLngLat(st.coords)
+            .addTo(mapInstance);
         });
       } catch (e) {
-        document.getElementById('satellite-map').innerHTML = `<iframe src="https://maps.google.com/maps?q=${startStop.coords[1]},${startStop.coords[0]}&t=k&z=13&output=embed" class="w-full h-full border-0"></iframe>`;
+        document.getElementById('satellite-map').innerHTML = `
+          <iframe src="https://maps.google.com/maps?q=${startStop.coords[1]},${startStop.coords[0]}&t=k&z=13&output=embed" class="w-full h-full border-0"></iframe>
+        `;
       }
     }
 
@@ -904,7 +1559,9 @@
         const btn = document.getElementById(`gps-btn-${i}`);
         if (btn) {
           btn.className = `touch-btn w-full justify-start px-3 py-1.5 text-left text-[clamp(11px,1.2vw,21px)] border ${
-            i === idx ? 'bg-cyan-500 text-slate-950 border-white shadow-lg' : 'bg-slate-900/90 text-white border-cyan-500/40 hover:border-cyan-300'
+            i === idx
+              ? 'bg-cyan-500 text-slate-950 border-white shadow-lg'
+              : 'bg-slate-900/90 text-white border-cyan-500/40 hover:border-cyan-300'
           }`;
         }
       });
@@ -917,7 +1574,15 @@
       if (descEl) descEl.innerText = st.desc;
 
       if (mapInstance) {
-        mapInstance.flyTo({ center: st.coords, zoom: st.zoom, pitch: st.pitch, bearing: st.bearing, speed: 1.1, curve: 1.4, essential: true });
+        mapInstance.flyTo({
+          center: st.coords,
+          zoom: st.zoom,
+          pitch: st.pitch,
+          bearing: st.bearing,
+          speed: 1.1,
+          curve: 1.4,
+          essential: true
+        });
       }
     }
 
@@ -954,8 +1619,13 @@
       lb.classList.remove('flex');
     }
 
+    /*************************************************************************
+     * 8. LOGIC ĐẤU TRƯỜNG MINI GAME
+     *************************************************************************/
     function submitQuizAnswer(qNum, selectedIdx, correctIdx, points) {
       if (answeredQuestions[qNum]) return;
+      clearInterval(quizTimerInterval);
+
       const isCorrect = selectedIdx === correctIdx;
       answeredQuestions[qNum] = { selected: selectedIdx, isCorrect };
 
@@ -967,17 +1637,25 @@
       } else {
         SoundFX.wrong();
       }
+
       renderSlide(currentSlide);
     }
 
+    /*************************************************************************
+     * 9. ĐIỀU HƯỚNG, PHÓNG TO CHỮ (A+/A-), THAY ẢNH BASE64 & XUẤT FILE HTML
+     *************************************************************************/
     function nextSlide() {
       SoundFX.click();
-      if (currentSlide < SLIDES_DATA.length - 1) renderSlide(currentSlide + 1);
+      if (currentSlide < SLIDES_DATA.length - 1) {
+        renderSlide(currentSlide + 1);
+      }
     }
 
     function prevSlide() {
       SoundFX.click();
-      if (currentSlide > 0) renderSlide(currentSlide - 1);
+      if (currentSlide > 0) {
+        renderSlide(currentSlide - 1);
+      }
     }
 
     function goToSlide(idx) {
@@ -987,7 +1665,7 @@
 
     function changeFontScale(delta) {
       SoundFX.click();
-      fontScale = Math.max(0.75, Math.min(1.45, +(fontScale + delta).toFixed(2)));
+      fontScale = Math.max(0.85, Math.min(1.6, +(fontScale + delta).toFixed(2)));
       document.documentElement.style.setProperty('--font-scale', fontScale);
     }
 
@@ -996,7 +1674,9 @@
       isEditMode = !isEditMode;
       const btn = document.getElementById('btn-edit-mode');
       btn.innerText = isEditMode ? "✅ Xong" : "✏️ Sửa";
-      btn.className = isEditMode ? "dock-btn bg-emerald-500 text-slate-950" : "dock-btn bg-amber-500/20 text-amber-300 border border-amber-400/50";
+      btn.className = isEditMode
+        ? "dock-btn bg-emerald-500 text-slate-950"
+        : "dock-btn bg-amber-500/20 text-amber-300 border border-amber-400/50";
       renderSlide(currentSlide);
     }
 
@@ -1031,14 +1711,15 @@
       const exportScript = cloneDoc.querySelector('script:last-of-type');
       if (exportScript) {
         let code = exportScript.innerHTML;
-        code = code.replace(/const SLIDES_DATA = \[[\s\S]*?\];/, `const SLIDES_DATA = ${JSON.stringify(SLIDES_DATA)};`);
-        code = code.replace(/const GPS_STOPS = \[[\s\S]*?\];/, `const GPS_STOPS = ${JSON.stringify(GPS_STOPS)};`);
+        code = code.replace(/const SLIDES_DATA = \[[\s\S]*?\n    \];/, `const SLIDES_DATA = ${JSON.stringify(SLIDES_DATA, null, 2)};`);
+        code = code.replace(/const GPS_STOPS = \[[\s\S]*?\n    \];/, `const GPS_STOPS = ${JSON.stringify(GPS_STOPS, null, 2)};`);
         exportScript.innerHTML = code;
       }
+
       const blob = new Blob(["<!DOCTYPE html>\n" + cloneDoc.outerHTML], { type: "text/html;charset=utf-8" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = "index.html";
+      link.download = "Dao_Ngoc_Phu_Quoc_Thuyet_Trinh_3D.html";
       link.click();
     }
 
@@ -1058,7 +1739,10 @@
     });
 
     let touchStartX = 0;
-    window.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
     window.addEventListener('touchend', (e) => {
       if (currentSlide === 10 || isEditMode) return;
       const diff = e.changedTouches[0].screenX - touchStartX;
@@ -1067,6 +1751,7 @@
     }, { passive: true });
 
     window.onload = function () {
+      document.documentElement.style.setProperty('--font-scale', fontScale);
       renderSlide(0);
       loadRealSlideImages();
     };
